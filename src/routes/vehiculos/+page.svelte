@@ -60,18 +60,20 @@
 		</button>
 	</div>
 
-	<!-- Mensajes del servidor -->
+
+	<!-- Mensaje del servidor -->
 	{#if form?.mensaje}
-		<div class="rounded-xl border border-white/20 bg-white/15 px-4 py-3 text-sm text-white backdrop-blur-lg">
+		<div
+			class={`rounded-xl border px-4 py-3 text-sm ${
+				form.exito
+					? 'border-emerald-300/30 bg-emerald-400/15 text-emerald-100'
+					: 'border-red-300/30 bg-red-400/15 text-red-100'
+			}`}
+		>
 			{form.mensaje}
 		</div>
 	{/if}
 
-	{#if form?.exito}
-		<div class="rounded-xl border border-emerald-300/30 bg-emerald-400/15 px-4 py-3 text-sm text-emerald-100">
-			{form.mensaje}
-		</div>
-	{/if}
 
 	<!-- Indicadores -->
 	<div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -124,7 +126,7 @@
 		</div>
 
 		<div class="overflow-x-auto">
-			<table class="w-full min-w-[800px] text-left text-sm">
+			<table class="w-full min-w-200 text-left text-sm">
 				<thead>
 					<tr class="border-b border-white/20 text-xs uppercase tracking-wider text-white/50">
 						<th class="px-3 py-4">Padrón</th>
@@ -287,7 +289,7 @@
 
 						<button
 							type="submit"
-							class="rounded-xl bg-gradient-to-r from-violet-400 to-cyan-400 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-90"
+							class="rounded-xl bg-linear-to-r from-violet-400 to-cyan-400 px-5 py-3 text-sm font-semibold text-white shadow-lg hover:opacity-90"
 						>
 							Guardar vehículo
 						</button>
