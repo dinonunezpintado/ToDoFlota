@@ -81,8 +81,15 @@ http://localhost:5173
 
 ## 7. Próximas etapas
 
-- Integración con PostgreSQL mediante Neon y Drizzle ORM.
-- Implementación de operaciones CRUD completas.
+- Sprint 3	Gerenciamento de Estado, Sessões, Cookies e Autenticação	Até 18/12
+
+## 8. Aplicación en línea
+
+ToDoFlota se encuentra disponible para visualización y pruebas.
+
+**🌐 Acceder a la aplicación:** https://to-do-flota.vercel.app/
+
+La aplicación está desplegada en Vercel y permite probar las funcionalidades implementadas del sistema de gestión de flotas.
 - Autenticación de usuarios.
 - Gestión de vencimientos de seguros y patentes.
 - Pruebas y despliegue de la aplicación.
