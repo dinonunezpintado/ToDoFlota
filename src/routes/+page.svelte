@@ -1,6 +1,20 @@
+<script lang="ts">
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+
+	function formatearNumero(valor: number): string {
+		return new Intl.NumberFormat('es-UY').format(valor);
+	}
+
+	function formatearMoneda(valor: number): string {
+		return '$ ' + new Intl.NumberFormat('es-UY', {
+			maximumFractionDigits: 0
+		}).format(valor);
+	}
+</script>
 
 <section class="contenedor">
-
 	<!-- Bienvenida -->
 	<section class="bienvenida">
 		<p class="sobretitulo">BIENVENIDO AL SISTEMA</p>
@@ -18,33 +32,30 @@
 
 	<!-- Indicadores principales -->
 	<section class="indicadores">
-
 		<article class="tarjeta">
 			<span>🚗</span>
 			<p>Vehículos registrados</p>
-			<strong>12</strong>
+			<strong>{formatearNumero(data.indicadores.vehiculosRegistrados)}</strong>
 		</article>
 
 		<article class="tarjeta">
 			<span>🟢</span>
 			<p>Vehículos disponibles</p>
-			<strong>9</strong>
+			<strong>{formatearNumero(data.indicadores.vehiculosDisponibles)}</strong>
 		</article>
 
 		<article class="tarjeta">
 			<span>🔧</span>
 			<p>Mantenimientos</p>
-			<strong>3</strong>
+			<strong>{formatearNumero(data.indicadores.mantenimientos)}</strong>
 		</article>
 
 		<article class="tarjeta">
 			<span>💰</span>
 			<p>Gastos del mes</p>
-			<strong>$ 45.800</strong>
+			<strong>{formatearMoneda(data.indicadores.gastos)}</strong>
 		</article>
-
 	</section>
-
 </section>
 
 <style>

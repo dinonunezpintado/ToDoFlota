@@ -1,10 +1,17 @@
-
 <script lang="ts">
 	import './layout.css';
 	import type { LayoutProps } from './$types';
 	import { page } from '$app/state';
+	import logo from '#lib/assets/logo.png';
 
 	let { children }: LayoutProps = $props();
+
+	const datosUsuario = $derived(
+		page.data as { usuario?: { nombre?: string; name?: string } }
+	);
+	const nombreUsuario = $derived(
+		datosUsuario.usuario?.nombre ?? datosUsuario.usuario?.name ?? ''
+	);
 
 	const opcionesMenu = [
 		{ nombre: 'Dashboard', icono: '📊', ruta: '/' },
@@ -24,19 +31,14 @@
 
 <div class="min-h-screen bg-gradient-to-br from-[#34245f] via-[#263b78] to-[#087d9c] p-3 text-white md:p-6">
 	<div class="mx-auto flex min-h-[calc(100vh-3rem)] max-w-[1700px] gap-5">
-
 		<!-- Menú lateral -->
 		<aside class="hidden w-64 shrink-0 flex-col rounded-3xl border border-white/20 bg-white/10 p-5 shadow-xl backdrop-blur-xl md:flex">
-
-			<div class="mb-12 flex items-center gap-3 px-2 pt-3">
-				<div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-violet-400 to-cyan-400 text-2xl font-bold shadow-lg">
-					T
-				</div>
-
-				<div>
-					<h1 class="text-xl font-bold tracking-wide">ToDoFlota</h1>
-					<p class="text-xs text-white/60">Gestión de flotas</p>
-				</div>
+			<div class="mb-6 flex h-48 w-full items-center justify-center">
+				<img
+					src={logo}
+					alt="ToDoFlota - Toda tu flota. Todo bajo control."
+					class="h-full w-full object-contain"
+				/>
 			</div>
 
 			<p class="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-white/50">
@@ -50,7 +52,7 @@
 						aria-current={page.url.pathname === opcion.ruta ? 'page' : undefined}
 						class={`flex items-center gap-4 rounded-xl px-4 py-3 transition-all duration-200 ${
 							page.url.pathname === opcion.ruta
-								? 'border border-white/20 bg-white/20 shadow-lg text-white'
+								? 'border border-white/20 bg-white/20 text-white shadow-lg'
 								: 'text-white/70 hover:bg-white/10 hover:text-white'
 						}`}
 					>
@@ -60,56 +62,41 @@
 				{/each}
 			</nav>
 
-			<div class="mt-auto rounded-2xl border border-white/15 bg-white/10 p-4">
-				<div class="mb-2 flex items-center gap-2">
-					<span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-					<span class="text-xs font-medium text-white/80">Sistema en desarrollo</span>
-				</div>
-
-				<p class="text-xs leading-relaxed text-white/50">
-					ToDoFlota · Panel de gestión vehicular
-				</p>
-			</div>
 		</aside>
 
 		<!-- Área principal -->
 		<div class="min-w-0 flex-1">
-
 			<!-- Encabezado superior -->
-			<header class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl border border-white/20 bg-white/10 px-5 py-5 shadow-lg backdrop-blur-xl md:px-8">
-
+			<header class="mb-6 flex items-center justify-between rounded-3xl border border-white/20 bg-white/10 px-5 py-4 shadow-lg backdrop-blur-xl md:px-8">
 				<div>
 					<h2 class="text-xl font-semibold md:text-2xl">
-						Bienvenido a ToDoFlota
+    					Bienvenido{#if nombreUsuario} {nombreUsuario}{/if}
 					</h2>
-
-					<p class="mt-1 text-sm text-white/60">
-						Controlá tu flota. Mantené todo bajo control.
-					</p>
 				</div>
 
-				<div class="flex items-center gap-3">
-					<div class="hidden items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 sm:flex">
-						<span class="text-white/60">⌕</span>
-
-						<input
-							type="search"
-							placeholder="Buscar..."
-							class="w-32 bg-transparent text-sm text-white outline-none placeholder:text-white/50"
-						/>
-					</div>
-
-					<button
-						aria-label="Notificaciones"
-						class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-lg transition hover:bg-white/20"
+				<!-- Botón visual preparado para conectar con la autenticación. -->
+				<button
+					type="button"
+					disabled
+					title="Cerrar sesión estará disponible cuando se implemente el inicio de sesión"
+					aria-label="Cerrar sesión"
+					class="group flex h-12 w-12 cursor-not-allowed items-center justify-center rounded-full border border-white/25 bg-white/10 text-white/70 shadow-lg transition-all duration-200 opacity-80"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						class="h-6 w-6"
+						aria-hidden="true"
 					>
-						♧
-					</button>
-
-					<div class="flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-gradient-to-br from-violet-400 to-cyan-400 font-bold shadow-lg">
-						T
-					</div>
-				</div>
+						<path d="M12 2v10" />
+						<path d="M6.2 5.8a9 9 0 1 0 11.6 0" />
+					</svg>
+				</button>
 			</header>
 
 			<!-- Contenido de las páginas -->
