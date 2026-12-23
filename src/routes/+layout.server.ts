@@ -2,7 +2,7 @@ import { redirect } from '@sveltejs/kit';
 import type { LayoutServerLoad } from './$types';
 
 export const load: LayoutServerLoad = async ({ locals, url }) => {
- const rutasPublicas = ['/login', '/registro'];
+ const rutasPublicas = ['/login'];
  const esPublica = rutasPublicas.includes(url.pathname);
  if (!locals.usuario && !esPublica) redirect(303, '/login');
  if (locals.usuario && esPublica) redirect(303, '/');
